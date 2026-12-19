@@ -4,101 +4,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GYM OUTFITS | Fitness Fashion Nepal</title>
+<title>GYM OUTFITS | Fitness Fashion Store Nepal</title>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
+:root{
+ --green:#315b43;
+ --light:#eaf2e5;
+ --orange:#ef9561;
+ --cream:#f8faf6;
+ --dark:#25372b;
+}
 *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-:root{--green:#315b43;--light:#eaf2e5;--orange:#ef9561;--cream:#f8faf6}
-body{font-family:'DM Sans',sans-serif;color:#29382e;background:white}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:#fff}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
-.topbar{background:var(--green);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
-header{position:sticky;top:0;z-index:50;background:white;display:flex;align-items:center;justify-content:space-between;padding:18px 6%;box-shadow:0 3px 15px #0000000b}
-.logo{font-size:23px;font-weight:800;letter-spacing:2px;color:var(--green)}
+.topbar{background:var(--green);color:white;text-align:center;padding:11px;font-size:11px;letter-spacing:2px}
+header{position:sticky;top:0;z-index:100;background:white;display:flex;align-items:center;justify-content:space-between;padding:17px 6%;box-shadow:0 3px 15px #0000000b}
+.logo{font-size:24px;font-weight:800;letter-spacing:2px;color:var(--green)}
 .logo span{color:var(--orange)}
-nav{display:flex;gap:24px}
+nav{display:flex;gap:23px}
 nav a{font-size:12px;font-weight:800}
 nav a:hover{color:var(--orange)}
-.header-right{display:flex;gap:12px;align-items:center}
+.header-right{display:flex;gap:10px;align-items:center}
 .cart-btn{background:var(--light);border:0;padding:12px 17px;border-radius:25px;font-weight:800}
-.menu-toggle{display:none;border:0;background:none;font-size:25px}
-.hero{min-height:530px;padding:65px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#eaf2e5 0%,#eaf2e5ed 43%,#eaf2e530 100%),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover}
-.hero-content{max-width:540px}
-.eyebrow{font-size:12px;letter-spacing:3px;font-weight:800;color:var(--green);margin-bottom:18px}
-.hero h1{font:700 clamp(42px,6vw,72px)/1.1 'Playfair Display',serif;margin-bottom:20px}
+.menu-toggle{display:none;background:none;border:0;font-size:25px}
+
+.hero{
+ min-height:690px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ padding:80px 9%;
+ overflow:hidden;
+ background-size:cover;
+ background-position:center;
+ transition:background-image .5s ease;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,rgba(234,242,229,.98),rgba(234,242,229,.87) 43%,rgba(234,242,229,.10));
+}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:3px;margin-bottom:20px}
+.hero h1{font:700 clamp(48px,7vw,85px)/1.12 'Playfair Display',serif;margin-bottom:22px}
 .hero h1 span{color:var(--green)}
-.hero p{line-height:1.8;color:#526357;margin-bottom:25px}
-.btn{display:inline-block;background:var(--green);color:white;padding:14px 25px;border:0;border-radius:30px;font-weight:800;transition:.2s}
-.btn:hover{background:var(--orange);transform:translateY(-2px)}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center;background:var(--cream);padding:27px 6%}
-.feature{font-size:25px}
-.feature strong{display:block;font-size:13px;margin:7px}
-.feature small{font-size:11px;color:#7a877c}
-section{padding:70px 6%}
-.heading{text-align:center;margin-bottom:35px}
+.hero p{font-size:16px;line-height:1.9;color:#536257;max-width:480px;margin-bottom:28px}
+.btn{display:inline-block;background:var(--green);color:white;border:0;padding:15px 27px;border-radius:30px;font-weight:800;transition:.3s}
+.btn:hover{background:var(--orange);transform:translateY(-3px)}
+.slide-controls{position:absolute;z-index:3;bottom:28px;left:9%;display:flex;gap:10px}
+.slide-dot{height:9px;width:28px;border:0;border-radius:10px;background:#aab9a8}
+.slide-dot.active{background:var(--green);width:45px}
+.slide-arrow{position:absolute;right:35px;bottom:25px;z-index:4;display:flex;gap:10px}
+.slide-arrow button{border:0;background:white;color:var(--green);font-size:20px;width:42px;height:42px;border-radius:50%}
+
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center;background:var(--cream);padding:30px 6%}
+.feature{font-size:26px}
+.feature strong{display:block;font-size:13px;margin:8px}
+.feature small{font-size:11px;color:#788379}
+
+section{padding:75px 6%}
+.heading{text-align:center;margin-bottom:40px}
 .heading small{color:var(--orange);font-weight:800;letter-spacing:3px}
-.heading h2{font:700 36px 'Playfair Display',serif;margin:10px}
-.heading p{color:#849087;font-size:13px}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.category-card{background:#edf3e9;padding:25px;border-radius:15px;min-height:160px;cursor:pointer;transition:.2s}
+.heading h2{font:700 38px 'Playfair Display',serif;margin:12px}
+.heading p{font-size:13px;color:#879087}
+
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.category-card{padding:27px;border-radius:17px;min-height:185px;background:#edf3e9;cursor:pointer;transition:.3s}
 .category-card:nth-child(2){background:#f9eee5}
 .category-card:nth-child(3){background:#edf0f8}
 .category-card:nth-child(4){background:#f5f1e5}
-.category-card:hover{transform:translateY(-5px)}
-.category-card span{font-size:32px}
-.category-card h3{margin-top:15px;font-size:16px}
-.category-card p{font-size:11px;color:#788379;margin-top:5px}
+.category-card:hover{transform:translateY(-7px)}
+.category-card span{font-size:37px}
+.category-card h3{font-size:17px;margin-top:18px}
+.category-card p{font-size:12px;color:#788379;margin-top:7px}
+
 .shop{background:var(--cream)}
-.tools{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:28px}
-#search{padding:13px 18px;border:1px solid #dce4d9;border-radius:30px;width:270px;outline:none}
+.tools{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:30px}
+#search{padding:14px 20px;border:1px solid #dce4d9;border-radius:30px;width:280px;outline:none;font-size:13px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter{background:white;border:1px solid #dce4d9;padding:10px 16px;border-radius:25px;font-size:12px;font-weight:800}
+.filter{background:white;border:1px solid #dce4d9;padding:11px 17px;border-radius:25px;font-size:12px;font-weight:800}
 .filter.active,.filter:hover{background:var(--green);color:white}
-.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.product-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px #00000009;transition:.25s}
-.product-card:hover{transform:translateY(-5px)}
-.product-card img{width:100%;height:240px;object-fit:cover;background:#edf1eb;display:block}
-.product-info{padding:16px}
+
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{background:white;border-radius:17px;overflow:hidden;box-shadow:0 8px 28px #23412d0b;border:1px solid #f0f2ed;transition:.3s}
+.product-card:hover{transform:translateY(-7px);box-shadow:0 15px 35px #23412d20}
+.product-image{height:265px;position:relative;background:#edf1eb;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.product-card:hover img{transform:scale(1.04)}
+.product-info{padding:17px}
 .product-info small{font-size:10px;color:var(--orange);font-weight:800;letter-spacing:1px}
-.product-info h3{font-size:14px;margin:9px 0}
-.price{font-size:17px;font-weight:800;color:var(--green)}
-.add-btn{margin-top:13px;width:100%;padding:11px;border:0;border-radius:8px;background:var(--light);color:var(--green);font-weight:800}
-.add-btn:hover{background:var(--green);color:white}
-.empty{text-align:center;padding:30px;grid-column:1/-1}
-.banner{background:var(--light);padding:50px 8%;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.banner h2{font:700 35px 'Playfair Display',serif;margin:12px 0}
-.banner p{color:#718074;margin-bottom:20px}
-.location{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.location h2{font:700 35px 'Playfair Display',serif;margin:15px 0}
+.product-info h3{font-size:14px;margin:9px 0;min-height:35px}
+.price{font-size:19px;font-weight:800;color:var(--green)}
+.add-btn{margin-top:14px;width:100%;padding:12px;border:0;border-radius:25px;background:var(--green);color:white;font-weight:800}
+.add-btn:hover{background:var(--orange)}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:#788379}
+
+.promo{padding:70px 7%}
+.banner{background:var(--light);padding:65px 8%;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.banner h2{font:700 39px 'Playfair Display',serif;margin:15px 0}
+.banner p{color:#718074;margin-bottom:22px;line-height:1.8}
+.banner-icon{font-size:100px}
+
+.about{background:#fbfcf9}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-grid img{width:100%;height:380px;object-fit:cover;border-radius:20px}
+.about-grid h2{font:700 37px 'Playfair Display',serif;margin:15px 0}
+.about-grid p{color:#788379;line-height:1.9;margin-bottom:20px}
+
+.location{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.location h2{font:700 38px 'Playfair Display',serif;margin:15px 0}
 .location p{color:#758077;line-height:1.9;margin:12px 0}
-.location iframe{width:100%;height:320px;border:0;border-radius:15px}
-footer{background:#294b37;color:white;padding:50px 7% 20px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
-footer h3{margin-bottom:14px}
+.location iframe{width:100%;height:340px;border:0;border-radius:18px}
+
+footer{background:#294b37;color:white;padding:55px 7% 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer h3{margin-bottom:15px}
 footer p,footer a{font-size:13px;color:#d5e1d7;line-height:2}
 footer a{display:block}
-.copyright{text-align:center;border-top:1px solid #ffffff30;margin-top:30px;padding-top:20px;font-size:11px;color:#d5e1d7}
-.whatsapp{position:fixed;right:20px;bottom:20px;z-index:60;background:#20b966;color:white;padding:14px 20px;border-radius:30px;font-weight:800;box-shadow:0 4px 15px #0002}
-.cart-panel{position:fixed;z-index:100;right:-420px;top:0;width:min(390px,100%);height:100vh;background:white;padding:25px;box-shadow:-5px 0 20px #0002;transition:.3s;overflow:auto}
+.copyright{text-align:center;border-top:1px solid #ffffff30;margin-top:35px;padding-top:20px;font-size:11px;color:#d5e1d7}
+
+.whatsapp{position:fixed;right:20px;bottom:20px;z-index:80;background:#20b966;color:white;padding:14px 20px;border-radius:30px;font-weight:800;box-shadow:0 4px 15px #0002}
+
+.cart-panel{position:fixed;z-index:200;right:-420px;top:0;width:min(400px,100%);height:100vh;background:white;padding:25px;box-shadow:-5px 0 20px #0002;transition:.3s;overflow:auto}
 .cart-panel.open{right:0}
 .cart-header{display:flex;justify-content:space-between;margin-bottom:25px}
-.close-cart{border:0;background:none;font-size:26px}
+.close-cart{background:none;border:0;font-size:27px}
 .cart-item{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #eee}
 .remove-btn{background:none;border:0;color:#d65c4b}
 .cart-total{font-size:20px;font-weight:800;margin:25px 0}
 .checkout{width:100%;background:var(--green);color:white;padding:15px;border:0;border-radius:25px;font-weight:800}
-@media(max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}}
+
+@media(max-width:950px){
+.product-grid{grid-template-columns:repeat(3,1fr)}
+.category-grid{grid-template-columns:repeat(2,1fr)}
+nav{gap:12px}
+}
 @media(max-width:650px){
-header{padding:15px 5%}.menu-toggle{display:block}
-nav{display:none;position:absolute;top:65px;left:0;width:100%;background:white;padding:20px;flex-direction:column}
-nav.show{display:flex}.hero{min-height:460px;padding:45px 7%}
+header{padding:15px 5%}
+.logo{font-size:19px}
+.menu-toggle{display:block}
+nav{display:none;position:absolute;top:65px;left:0;width:100%;background:white;padding:22px;flex-direction:column}
+nav.show{display:flex}
+.hero{min-height:560px;padding:55px 7%;background-position:60% center}
+.hero h1{font-size:48px}
+.hero p{font-size:14px}
 .features{grid-template-columns:repeat(2,1fr)}
-section{padding:50px 5%}.product-card img{height:170px}
-.product-grid{gap:12px}.product-info{padding:11px}
-.category-grid{gap:10px}.location{grid-template-columns:1fr}
-.banner{flex-direction:column;align-items:flex-start}
+section{padding:50px 5%}
+.product-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.product-image{height:190px}
+.product-info{padding:12px}
+.product-info h3{font-size:12px}
+.price{font-size:16px}
+.category-grid{gap:12px}
+.location,.about-grid{grid-template-columns:1fr}
+.about-grid img{height:270px}
+.banner{padding:35px 7%;flex-direction:column;align-items:flex-start}
+.banner h2{font-size:30px}
+.banner-icon{font-size:55px}
 .footer-grid{grid-template-columns:1fr 1fr}
 .footer-grid>div:first-child{grid-column:1/-1}
 #search{width:100%}
@@ -108,7 +175,7 @@ section{padding:50px 5%}.product-card img{height:170px}
 
 <body>
 
-<div class="topbar">MOVE BETTER • LOOK BETTER • LIVE STRONGER</div>
+<div class="topbar">✦ FITNESS MEETS FASHION ✦ SHOP YOUR WORKOUT ESSENTIALS ✦ NEPAL</div>
 
 <header>
 <a href="#home" class="logo">GYM<span> OUTFITS.</span></a>
@@ -118,17 +185,28 @@ section{padding:50px 5%}.product-card img{height:170px}
 <a href="#categories">CATEGORIES</a>
 <a href="#shop">SHOP</a>
 <a href="#products">PRODUCTS</a>
+<a href="#about">ABOUT</a>
 <a href="#location">LOCATION</a>
 </nav>
 <button class="cart-btn" id="openCart">🛍 CART (<span id="cartCount">0</span>)</button>
 </header>
 
+<!-- ROTATING HERO SLIDER -->
 <section class="hero" id="home">
 <div class="hero-content">
-<div class="eyebrow">YOUR FITNESS. YOUR STYLE.</div>
-<h1>Train Hard.<br><span>Dress Strong.</span></h1>
-<p>Discover your perfect workout style. Explore gym wear and fitness accessories for men and women, all in one place.</p>
-<a class="btn" href="#shop">EXPLORE COLLECTION →</a>
+<div class="eyebrow" id="slideEyebrow">YOUR FITNESS. YOUR STYLE.</div>
+<h1 id="slideTitle">Train Hard.<br><span>Dress Strong.</span></h1>
+<p id="slideDescription">Discover your perfect workout style. Explore premium gym wear and fitness accessories for men and women, all in one place.</p>
+<a href="#shop" class="btn">EXPLORE COLLECTION →</a>
+</div>
+<div class="slide-controls">
+<button class="slide-dot active" data-slide="0"></button>
+<button class="slide-dot" data-slide="1"></button>
+<button class="slide-dot" data-slide="2"></button>
+</div>
+<div class="slide-arrow">
+<button id="prevSlide">‹</button>
+<button id="nextSlide">›</button>
 </div>
 </section>
 
@@ -149,7 +227,7 @@ section{padding:50px 5%}.product-card img{height:170px}
 <div class="category-card" onclick="filterCategory('Men')"><span>👕</span><h3>Men's Wear</h3><p>Explore men's collection →</p></div>
 <div class="category-card" onclick="filterCategory('Women')"><span>🧘‍♀️</span><h3>Women's Wear</h3><p>Find your perfect activewear →</p></div>
 <div class="category-card" onclick="filterCategory('Accessories')"><span>🎒</span><h3>Gym Accessories</h3><p>Workout essentials →</p></div>
-<div class="category-card" onclick="filterCategory('All')"><span>✨</span><h3>All Products</h3><p>Explore everything →</p></div>
+<div class="category-card" onclick="filterCategory('All')"><span>✨</span><h3>All Products</h3><p>Discover everything →</p></div>
 </div>
 </section>
 
@@ -162,38 +240,51 @@ section{padding:50px 5%}.product-card img{height:170px}
 <div class="tools">
 <input id="search" placeholder="🔍 Search your favourite product...">
 <div class="filters">
-<button class="filter active" data-category="All">All</button>
-<button class="filter" data-category="Men">Men</button>
-<button class="filter" data-category="Women">Women</button>
-<button class="filter" data-category="Accessories">Accessories</button>
+<button class="filter active" data-category="All">ALL PRODUCTS</button>
+<button class="filter" data-category="Men">MEN</button>
+<button class="filter" data-category="Women">WOMEN</button>
+<button class="filter" data-category="Accessories">ACCESSORIES</button>
 </div>
 </div>
 <div class="product-grid" id="products"></div>
 </section>
 
-<section>
+<section class="promo">
 <div class="banner">
 <div>
-<small style="color:#315b43;font-weight:800;letter-spacing:2px">YOUR NEXT WORKOUT STARTS HERE</small>
+<small style="color:#315b43;font-weight:800;letter-spacing:3px">YOUR NEXT WORKOUT STARTS HERE</small>
 <h2>Make Every Move Count.</h2>
-<p>Find your fitness essentials and build your own workout style.</p>
-<a class="btn" href="#shop">SHOP NOW →</a>
+<p>Find your fitness essentials and build your own workout style.<br>Discover comfort, quality and confidence.</p>
+<a href="#shop" class="btn">SHOP THE COLLECTION →</a>
 </div>
-<div style="font-size:85px">💪</div>
+<div class="banner-icon">💪</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="about-grid">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900" alt="Fitness training">
+<div>
+<small style="color:#ef9561;font-weight:800;letter-spacing:3px">ABOUT OUR STORE</small>
+<h2>Fitness Is A Lifestyle.</h2>
+<p>Welcome to GYM OUTFITS, your destination for workout fashion and gym essentials. We bring together comfort, performance and style for everyone who loves fitness.</p>
+<p>From men's sportswear and women's activewear to everyday gym accessories, discover your fitness favourites in one place.</p>
+<a href="#shop" class="btn">DISCOVER MORE →</a>
+</div>
 </div>
 </section>
 
 <section id="location">
 <div class="location">
 <div>
-<small style="color:#ef9561;font-weight:800;letter-spacing:2px">COME SAY HELLO</small>
+<small style="color:#ef9561;font-weight:800;letter-spacing:3px">COME SAY HELLO</small>
 <h2>Find Our Store</h2>
 <p>📍 <b>Location:</b> Bhairahawa, near Siddhartha Bank, Kalikapath, Nepal.</p>
 <p>🛍 Gym wear and fitness accessories for men and women.</p>
 <p>📞 <b>Contact:</b> 9811419248</p>
 <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Siddhartha+Bank+Kalikapath+Bhairahawa+Nepal" target="_blank">GET DIRECTIONS →</a>
 </div>
-<iframe title="Store location map" loading="lazy" src="https://maps.google.com/maps?q=Siddhartha%20Bank%20Kalikapath%20Bhairahawa%20Nepal&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+<iframe title="Gym Outfits location" loading="lazy" src="https://maps.google.com/maps?q=Siddhartha%20Bank%20Kalikapath%20Bhairahawa%20Nepal&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
 </div>
 </section>
 
@@ -205,7 +296,10 @@ section{padding:50px 5%}.product-card img{height:170px}
 </div>
 <div>
 <h3>QUICK LINKS</h3>
-<a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop Products</a><a href="#location">Location</a>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#shop">Shop Products</a>
+<a href="#location">Location</a>
 </div>
 <div>
 <h3>CONTACT US</h3>
@@ -221,25 +315,84 @@ section{padding:50px 5%}.product-card img{height:170px}
 <a class="whatsapp" href="https://wa.me/9811419248?text=Hello%20Gym%20Outfits!%20I%20want%20to%20know%20about%20your%20products." target="_blank">☎ WhatsApp</a>
 
 <div class="cart-panel" id="cartPanel">
-<div class="cart-header"><h2>My Shopping Bag 🛍</h2><button class="close-cart" id="closeCart">×</button></div>
+<div class="cart-header">
+<h2>My Shopping Bag 🛍</h2>
+<button class="close-cart" id="closeCart">×</button>
+</div>
 <div id="cartItems">Your cart is empty.</div>
 <div class="cart-total">Total: NPR <span id="cartTotal">0</span></div>
 <button class="checkout" id="checkout">ORDER ON WHATSAPP →</button>
 </div>
 
 <script>
-// EACH PRODUCT HAS ITS OWN IMAGE SEARCH URL.
-// The image service uses product-specific keywords.
-const products = [
+
+/* HOMEPAGE SLIDER */
+
+const slides=[
+{
+eyebrow:"YOUR FITNESS. YOUR STYLE.",
+title:"Train Hard.<br><span>Dress Strong.</span>",
+description:"Discover your perfect workout style. Explore premium gym wear and fitness accessories for men and women.",
+image:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800"
+},
+{
+eyebrow:"MEN'S PERFORMANCE COLLECTION",
+title:"Strength Meets<br><span>Style.</span>",
+description:"Explore men's gym T-shirts, joggers, hoodies, training shorts and performance wear.",
+image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1800"
+},
+{
+eyebrow:"WOMEN'S ACTIVEWEAR COLLECTION",
+title:"Move With<br><span>Confidence.</span>",
+description:"Discover seamless leggings, yoga pants, sports bras and beautiful matching gym sets.",
+image:"https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1800"
+}
+];
+
+let currentSlide=0;
+
+function showSlide(index){
+currentSlide=(index+slides.length)%slides.length;
+const s=slides[currentSlide];
+$("#slideEyebrow").text(s.eyebrow);
+$("#slideTitle").html(s.title);
+$("#slideDescription").text(s.description);
+$(".hero").css("background-image",
+`linear-gradient(90deg,rgba(234,242,229,.98),rgba(234,242,229,.87) 43%,rgba(234,242,229,.10)),url('${s.image}')`);
+$(".slide-dot").removeClass("active");
+$(`.slide-dot[data-slide="${currentSlide}"]`).addClass("active");
+}
+
+$("#nextSlide").on("click",()=>showSlide(currentSlide+1));
+$("#prevSlide").on("click",()=>showSlide(currentSlide-1));
+$(".slide-dot").on("click",function(){showSlide(Number($(this).data("slide")));});
+showSlide(0);
+setInterval(()=>showSlide(currentSlide+1),6000);
+
+
+/* PRODUCT COLLECTION */
+
+const products=[
+
+/* MEN */
 {name:"Dry Fit T-Shirt",category:"Men",price:850,image:"https://loremflickr.com/600/600/mens,sports,tshirt"},
+{name:"Premium Gym T-Shirt",category:"Men",price:1100,image:"https://loremflickr.com/600/600/mens,fitness,tshirt"},
 {name:"Gym Jacket",category:"Men",price:2200,image:"https://loremflickr.com/600/600/mens,athletic,jacket"},
-{name:"Sleeveless Gym T-Shirt",category:"Men",price:650,image:"https://loremflickr.com/600/600/mens,sleeveless,shirt"},
+{name:"Sleeveless Gym Vest",category:"Men",price:650,image:"https://loremflickr.com/600/600/mens,sleeveless,shirt"},
 {name:"Compression T-Shirt",category:"Men",price:1200,image:"https://loremflickr.com/600/600/mens,compression,shirt"},
 {name:"Gym Joggers",category:"Men",price:1500,image:"https://loremflickr.com/600/600/mens,jogger,pants"},
 {name:"Track Pants",category:"Men",price:1300,image:"https://loremflickr.com/600/600/mens,track,pants"},
 {name:"Training Shorts",category:"Men",price:750,image:"https://loremflickr.com/600/600/mens,training,shorts"},
 {name:"Gym Hoodie",category:"Men",price:2500,image:"https://loremflickr.com/600/600/mens,sports,hoodie"},
+{name:"Oversized Men's T-Shirt",category:"Men",price:1000,image:"https://loremflickr.com/600/600/mens,oversized,tshirt"},
+{name:"Men's Running Shorts",category:"Men",price:900,image:"https://loremflickr.com/600/600/mens,running,shorts"},
+{name:"Men's Training Set",category:"Men",price:2800,image:"https://loremflickr.com/600/600/mens,workout,clothing"},
+{name:"Gym Sweatshirt",category:"Men",price:2000,image:"https://loremflickr.com/600/600/mens,sports,sweatshirt"},
+{name:"Athletic Track Set",category:"Men",price:3000,image:"https://loremflickr.com/600/600/mens,tracksuit"},
+{name:"Sleeveless Compression Vest",category:"Men",price:950,image:"https://loremflickr.com/600/600/mens,compression,vest"},
+{name:"Men's Sports Tank Top",category:"Men",price:700,image:"https://loremflickr.com/600/600/mens,sports,tanktop"},
 
+/* WOMEN */
 {name:"Seamless Leggings",category:"Women",price:1400,image:"https://loremflickr.com/600/600/womens,seamless,leggings"},
 {name:"Flared Yoga Pants",category:"Women",price:1600,image:"https://loremflickr.com/600/600/womens,flared,yoga,pants"},
 {name:"High Waist Belly Control Pants",category:"Women",price:1800,image:"https://loremflickr.com/600/600/womens,highwaist,leggings"},
@@ -250,7 +403,15 @@ const products = [
 {name:"Women's Gym Jacket",category:"Women",price:2200,image:"https://loremflickr.com/600/600/womens,athletic,jacket"},
 {name:"Oversized T-Shirt",category:"Women",price:900,image:"https://loremflickr.com/600/600/womens,oversized,tshirt"},
 {name:"Women's Training Top",category:"Women",price:1100,image:"https://loremflickr.com/600/600/womens,fitness,top"},
+{name:"Yoga Crop Top",category:"Women",price:1000,image:"https://loremflickr.com/600/600/womens,yoga,crop,top"},
+{name:"Women's Gym Leggings",category:"Women",price:1500,image:"https://loremflickr.com/600/600/womens,gym,leggings"},
+{name:"Flared Gym Set",category:"Women",price:2800,image:"https://loremflickr.com/600/600/womens,fitness,set"},
+{name:"Women's Sweatshirt",category:"Women",price:1900,image:"https://loremflickr.com/600/600/womens,sports,sweatshirt"},
+{name:"Women's Track Pants",category:"Women",price:1400,image:"https://loremflickr.com/600/600/womens,track,pants"},
+{name:"Seamless Gym Top",category:"Women",price:1200,image:"https://loremflickr.com/600/600/womens,seamless,fitness,top"},
+{name:"Women's Compression Top",category:"Women",price:1300,image:"https://loremflickr.com/600/600/womens,compression,top"},
 
+/* ACCESSORIES */
 {name:"Gym Bag",category:"Accessories",price:1800,image:"https://loremflickr.com/600/600/sports,duffel,gym,bag"},
 {name:"Water Bottle",category:"Accessories",price:650,image:"https://loremflickr.com/600/600/sports,water,bottle"},
 {name:"Resistance Bands",category:"Accessories",price:700,image:"https://loremflickr.com/600/600/fitness,resistance,bands"},
@@ -259,7 +420,15 @@ const products = [
 {name:"Knee Supports",category:"Accessories",price:950,image:"https://loremflickr.com/600/600/knee,support,fitness"},
 {name:"Yoga Mat",category:"Accessories",price:1800,image:"https://loremflickr.com/600/600/yoga,mat"},
 {name:"Gym Gloves",category:"Accessories",price:850,image:"https://loremflickr.com/600/600/weightlifting,gym,gloves"},
-{name:"Skipping Rope",category:"Accessories",price:550,image:"https://loremflickr.com/600/600/fitness,skipping,rope"}
+{name:"Skipping Rope",category:"Accessories",price:550,image:"https://loremflickr.com/600/600/fitness,skipping,rope"},
+{name:"Shaker Bottle",category:"Accessories",price:750,image:"https://loremflickr.com/600/600/protein,shaker,bottle"},
+{name:"Wrist Support",category:"Accessories",price:600,image:"https://loremflickr.com/600/600/wrist,support,fitness"},
+{name:"Ankle Support",category:"Accessories",price:800,image:"https://loremflickr.com/600/600/ankle,support"},
+{name:"Gym Towel",category:"Accessories",price:550,image:"https://loremflickr.com/600/600/gym,sports,towel"},
+{name:"Sports Socks",category:"Accessories",price:500,image:"https://loremflickr.com/600/600/sports,athletic,socks"},
+{name:"Workout Duffle Bag",category:"Accessories",price:2500,image:"https://loremflickr.com/600/600/fitness,duffle,bag"},
+{name:"Lifting Straps",category:"Accessories",price:700,image:"https://loremflickr.com/600/600/weightlifting,straps"},
+{name:"Foam Roller",category:"Accessories",price:1600,image:"https://loremflickr.com/600/600/fitness,foam,roller"}
 ];
 
 let activeCategory="All";
@@ -268,28 +437,32 @@ let cart=[];
 function displayProducts(){
  const search=$("#search").val().toLowerCase();
  const filtered=products.filter(p=>
-  (activeCategory==="All"||p.category===activeCategory)&&
-  p.name.toLowerCase().includes(search)
+ (activeCategory==="All"||p.category===activeCategory)&&
+ p.name.toLowerCase().includes(search)
  );
  $("#products").empty();
+
  if(!filtered.length){
-  $("#products").html('<div class="empty">No products found. Try another search.</div>');
-  return;
+ $("#products").html('<div class="empty">No products found. Try another search.</div>');
+ return;
  }
+
  filtered.forEach(p=>{
-  const index=products.indexOf(p);
-  $("#products").append(`
-   <article class="product-card">
-    <img src="${p.image}" alt="${p.name}" loading="lazy"
-      onerror="this.onerror=null;this.src='https://placehold.co/600x600/f0f3ed/315b43?text=${encodeURIComponent(p.name)}'">
-    <div class="product-info">
-     <small>${p.category.toUpperCase()}</small>
-     <h3>${p.name}</h3>
-     <div class="price">NPR ${p.price.toLocaleString("en-IN")}</div>
-     <button class="add-btn" onclick="addToCart(${index})">+ ADD TO CART</button>
-    </div>
-   </article>
-  `);
+ const index=products.indexOf(p);
+ $("#products").append(`
+ <article class="product-card">
+ <div class="product-image">
+ <img src="${p.image}" alt="${p.name}" loading="lazy"
+ onerror="this.onerror=null;this.src='https://placehold.co/600x600/f0f3ed/315b43?text=${encodeURIComponent(p.name)}'">
+ </div>
+ <div class="product-info">
+ <small>${p.category.toUpperCase()}</small>
+ <h3>${p.name}</h3>
+ <div class="price">NPR ${p.price.toLocaleString("en-IN")}</div>
+ <button class="add-btn" onclick="addToCart(${index})">+ ADD TO CART</button>
+ </div>
+ </article>
+ `);
  });
 }
 
@@ -301,7 +474,9 @@ function filterCategory(category){
  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
 }
 
-$(".filter").on("click",function(){filterCategory($(this).data("category"));});
+$(".filter").on("click",function(){
+ filterCategory($(this).data("category"));
+});
 $("#search").on("input",displayProducts);
 
 function addToCart(index){
@@ -319,15 +494,21 @@ function updateCart(){
  $("#cartCount").text(cart.length);
  $("#cartItems").empty();
  let total=0;
- if(!cart.length)$("#cartItems").text("Your cart is empty.");
+
+ if(cart.length===0){
+ $("#cartItems").text("Your cart is empty.");
+ }
+
  cart.forEach((item,index)=>{
-  total+=item.price;
-  $("#cartItems").append(`
-   <div class="cart-item">
-    <div><strong>${item.name}</strong><br><small>NPR ${item.price}</small></div>
-    <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
-   </div>`);
+ total+=item.price;
+ $("#cartItems").append(`
+ <div class="cart-item">
+ <div><strong>${item.name}</strong><br><small>NPR ${item.price}</small></div>
+ <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+ </div>
+ `);
  });
+
  $("#cartTotal").text(total.toLocaleString("en-IN"));
 }
 
@@ -335,14 +516,21 @@ $("#openCart").on("click",()=>$("#cartPanel").addClass("open"));
 $("#closeCart").on("click",()=>$("#cartPanel").removeClass("open"));
 
 $("#checkout").on("click",()=>{
- if(!cart.length){alert("Please add products to your cart first!");return;}
+ if(!cart.length){
+ alert("Please add products to your cart first!");
+ return;
+ }
+
  let message="Hello Gym Outfits! I want to place an order:\n\n";
  let total=0;
+
  cart.forEach(item=>{
-  message+="• "+item.name+" - NPR "+item.price+"\n";
-  total+=item.price;
+ message+="• "+item.name+" - NPR "+item.price+"\n";
+ total+=item.price;
  });
+
  message+="\nTotal: NPR "+total+"\nPlease confirm my order.";
+
  window.open("https://wa.me/9811419248?text="+encodeURIComponent(message),"_blank");
 });
 
@@ -350,6 +538,7 @@ $(".menu-toggle").on("click",()=> $("nav").toggleClass("show"));
 $("nav a").on("click",()=> $("nav").removeClass("show"));
 
 displayProducts();
+
 </script>
 </body>
 </html>
