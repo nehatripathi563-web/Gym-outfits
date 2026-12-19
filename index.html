@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="URJA FIT - Premium gym wear and activewear for men and women.">
+<title>URJA FIT | Move With Confidence</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:#171717;background:#fff}
+button{cursor:pointer;font-family:inherit}
+a{text-decoration:none;color:inherit}
+.topbar{background:#111;color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px}
+.logo span{font-weight:300}
+nav{display:flex;gap:28px;font-size:12px;font-weight:bold;letter-spacing:1px}
+nav a:hover{color:#888}
+.cart-btn{background:#111;color:white;border:0;padding:12px 18px;font-size:12px}
+.hero{min-height:570px;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.1)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800') center/cover;display:flex;align-items:center;padding:8%;color:white}
+.hero-content{max-width:570px}
+.eyebrow{font-size:12px;letter-spacing:4px;margin-bottom:22px}
+.hero h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-3px;margin-bottom:24px}
+.hero p{font-size:15px;line-height:1.8;color:#eee;margin-bottom:30px}
+.btn{display:inline-block;background:white;color:#111;padding:16px 27px;font-size:12px;font-weight:bold;letter-spacing:1px;border:1px solid white}
+.btn:hover{background:transparent;color:white}
+.section{padding:85px 7%}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading small{letter-spacing:4px;color:#777;font-size:10px}
+.section-heading h2{font-size:36px;margin:12px 0}
+.section-heading p{font-size:13px;color:#777}
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.category{height:350px;position:relative;overflow:hidden;background:#eee}
+.category img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category:hover img{transform:scale(1.05)}
+.category-info{position:absolute;bottom:25px;left:25px;color:white;text-shadow:0 2px 8px #333}
+.category-info h3{font-size:30px;margin-bottom:12px}
+.category-info a{font-size:11px;letter-spacing:2px;border-bottom:1px solid white;padding-bottom:5px}
+.products-section{background:#f7f7f7}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:35px}
+.filter{padding:11px 19px;background:white;border:1px solid #ddd;font-size:11px}
+.filter.active,.filter:hover{background:#111;color:white;border-color:#111}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product-card{background:white;padding-bottom:20px}
+.product-image{height:300px;position:relative;overflow:hidden;background:#eee}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product-card:hover img{transform:scale(1.04)}
+.product-info{padding:18px 16px}
+.product-info small{font-size:10px;color:#888;letter-spacing:1px}
+.product-info h3{font-size:15px;margin:9px 0}
+.product-info p{font-size:12px;color:#777;margin-bottom:14px}
+.add-btn{width:100%;background:#111;color:white;border:0;padding:13px;font-size:11px;letter-spacing:1px}
+.add-btn:hover{background:#444}
+.story{background:#111;color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
+.story img{width:100%;height:390px;object-fit:cover}
+.story small{letter-spacing:4px;color:#aaa}
+.story h2{font-size:42px;margin:20px 0;line-height:1.1}
+.story p{color:#bbb;line-height:1.9;font-size:14px}
+.story .btn{margin-top:25px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:25px}
+.feature{padding:20px}
+.feature h3{font-size:14px;margin:15px 0 8px}
+.feature p{font-size:12px;color:#777;line-height:1.6}
+.feature-icon{font-size:28px}
+.contact{background:#f5f5f5;text-align:center}
+.contact h2{font-size:35px;margin:15px 0}
+.contact p{color:#777;font-size:14px;line-height:1.8;margin-bottom:24px}
+.whatsapp{display:inline-block;background:#111;color:white;padding:16px 30px;font-size:12px;letter-spacing:1px}
+footer{background:#111;color:white;padding:40px 7%;text-align:center}
+footer .logo{margin-bottom:15px}
+footer p{font-size:11px;color:#aaa;line-height:2}
+.social{margin:18px 0;display:flex;justify-content:center;gap:22px;font-size:12px}
+.cart-panel{position:fixed;right:-420px;top:0;width:min(400px,100%);height:100vh;background:white;z-index:30;padding:25px;box-shadow:-5px 0 25px #0002;transition:.3s;overflow:auto}
+.cart-panel.open{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:18px}
+.close-cart{border:0;background:none;font-size:25px}
+.cart-items{padding:20px 0}
+.cart-item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:13px 0;font-size:13px}
+.remove{border:0;background:none;color:#888;text-decoration:underline;font-size:11px}
+.checkout{width:100%;padding:16px;background:#111;color:white;border:0;margin-top:20px;font-weight:bold}
+.empty{text-align:center;color:#888;padding:30px 0;font-size:13px}
+@media(max-width:750px){
+ header{padding:0 4%;height:65px}
+ .logo{font-size:22px}
+ nav{gap:12px;font-size:9px}
+ nav a:nth-child(3),nav a:nth-child(4){display:none}
+ .cart-btn{padding:10px;font-size:10px}
+ .hero{min-height:470px;padding:7%}
+ .categories{grid-template-columns:1fr}
+ .category{height:300px}
+ .products{grid-template-columns:repeat(2,1fr);gap:10px}
+ .product-image{height:210px}
+ .product-info{padding:12px 9px}
+ .product-info h3{font-size:13px}
+ .add-btn{font-size:9px}
+ .section{padding:60px 5%}
+ .story{grid-template-columns:1fr;padding:50px 6%;gap:25px}
+ .story img{height:270px}
+ .story h2{font-size:34px}
+ .features{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ .products{grid-template-columns:1fr}
+ .product-image{height:280px}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar">WELCOME TO URJA FIT — YOUR FITNESS, YOUR STYLE.</div>
+
+<header>
+ <a href="#" class="logo">URJA<span>FIT</span></a>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#collections">COLLECTIONS</a>
+  <a href="#shop">SHOP</a>
+  <a href="#about">ABOUT</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+ <button class="cart-btn" onclick="toggleCart()">BAG (<span id="cart-count">0</span>)</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">THE ART OF ACTIVE LIVING</div>
+  <h1>MOVE WITH<br>CONFIDENCE.</h1>
+  <p>Discover activewear that moves with you. Designed for comfort, confidence and every version of your fitness journey.</p>
+  <a href="#shop" class="btn">EXPLORE COLLECTION</a>
+ </div>
+</section>
+
+<section class="section" id="collections">
+ <div class="section-heading">
+  <small>FIND YOUR FIT</small>
+  <h2>SHOP BY COLLECTION</h2>
+  <p>Style meets performance. Find your perfect fit.</p>
+ </div>
+ <div class="categories">
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=900" alt="Women's activewear">
+   <div class="category-info">
+    <h3>FOR HER</h3>
+    <a href="#shop" onclick="setFilter('Ladies')">DISCOVER MORE →</a>
+   </div>
+  </div>
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900" alt="Men's fitness">
+   <div class="category-info">
+    <h3>FOR HIM</h3>
+    <a href="#shop" onclick="setFilter('Gents')">DISCOVER MORE →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section products-section" id="shop">
+ <div class="section-heading">
+  <small>THE URJA FIT EDIT</small>
+  <h2>OUR COLLECTION</h2>
+  <p>Find the pieces that inspire your next move.</p>
+ </div>
+ <div class="filters">
+  <button class="filter active" onclick="setFilter('All')">ALL</button>
+  <button class="filter" onclick="setFilter('Ladies')">LADIES</button>
+  <button class="filter" onclick="setFilter('Gents')">GENTS</button>
+  <button class="filter" onclick="setFilter('Unisex')">UNISEX</button>
+ </div>
+ <div class="products" id="product-list"></div>
+</section>
+
+<section class="section story" id="about">
+ <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1000" alt="Fitness lifestyle">
+ <div>
+  <small>OUR STORY</small>
+  <h2>MORE THAN<br>JUST ACTIVEWEAR.</h2>
+  <p>At URJA FIT, we believe confidence begins with how you feel. We bring together comfort, style and movement to make every fitness journey feel special. Whether you're training hard or embracing an active lifestyle, find your energy with us.</p>
+  <a href="#shop" class="btn">FIND YOUR STYLE</a>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>THE URJA PROMISE</small>
+  <h2>WHY URJA FIT?</h2>
+ </div>
+ <div class="features">
+  <div class="feature">
+   <div class="feature-icon">✦</div>
+   <h3>STYLE THAT INSPIRES</h3>
+   <p>Activewear that keeps your look confident and effortless.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">♡</div>
+   <h3>COMFORT FIRST</h3>
+   <p>Discover styles made for your everyday movement.</p>
+  </div>
+  <div class="feature">
+   <div class="feature-icon">↗</div>
+   <h3>MOVE YOUR WAY</h3>
+   <p>Celebrate your fitness journey, one day at a time.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section contact" id="contact">
+ <small>LET'S CONNECT</small>
+ <h2>YOUR NEXT FIT IS HERE.</h2>
+ <p>Have a question or want to place an order?<br>We would love to hear from you.</p>
+ <a class="whatsapp" id="contact-whatsapp" href="#" target="_blank">CHAT WITH US ON WHATSAPP</a>
+</section>
+</main>
+
+<footer>
+ <div class="logo">URJA<span>FIT</span></div>
+ <p>MOVE WITH CONFIDENCE. LIVE WITH ENERGY.</p>
+ <div class="social">
+  <a href="https://www.instagram.com/" target="_blank">INSTAGRAM</a>
+  <a href="https://www.facebook.com/" target="_blank">FACEBOOK</a>
+  <a href="https://www.tiktok.com/" target="_blank">TIKTOK</a>
+ </div>
+ <p>© 2026 URJA FIT. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<div class="cart-panel" id="cart-panel">
+ <div class="cart-head">
+  <h2>YOUR BAG</h2>
+  <button class="close-cart" onclick="toggleCart()">×</button>
+ </div>
+ <div class="cart-items" id="cart-items"></div>
+ <button class="checkout" onclick="checkout()">ORDER VIA WHATSAPP</button>
+</div>
+
+<script>
+// CHANGE THIS TO YOUR WHATSAPP NUMBER.
+// Use country code and number, without + or spaces.
+const WHATSAPP_NUMBER = "977XXXXXXXXXX";
+
+const products = [
+ {id:1,name:"Women's Gym Leggings",category:"Ladies",description:"Comfort meets everyday performance.",image:"https://images.unsplash.com/photo-1506629905607-d9a7b6b2e5a6?w=700"},
+ {id:2,name:"Women's Sportswear Set",category:"Ladies",description:"A confident look for every workout.",image:"https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=700"},
+ {id:3,name:"Women's Active Shorts",category:"Ladies",description:"Move freely. Feel confident.",image:"https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700"},
+ {id:4,name:"Men's Training T-Shirt",category:"Gents",description:"A clean look for active days.",image:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700"},
+ {id:5,name:"Men's Fitness Wear",category:"Gents",description:"Everyday fitness essentials.",image:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700"},
+ {id:6,name:"Unisex Activewear",category:"Unisex",description:"Made for movement and comfort.",image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700"}
+];
+
+let cart = [];
+let currentFilter = "All";
+
+function renderProducts(){
+ const list = document.getElementById("product-list");
+ const filtered = products.filter(p => currentFilter === "All" || p.category === currentFilter);
+ list.innerHTML = filtered.map(p => `
+  <div class="product-card">
+   <div class="product-image">
+    <img src="${p.image}" alt="${p.name}" loading="lazy">
+   </div>
+   <div class="product-info">
+    <small>${p.category.toUpperCase()}</small>
+    <h3>${p.name}</h3>
+    <p>${p.description}</p>
+    <button class="add-btn" onclick="addToCart(${p.id})">ADD TO BAG +</button>
+   </div>
+  </div>
+ `).join("");
+}
+
+function setFilter(category){
+ currentFilter = category;
+ document.querySelectorAll(".filter").forEach(btn=>{
+  btn.classList.toggle("active",btn.textContent.trim().toLowerCase() === category.toLowerCase() || (category==="All" && btn.textContent.trim()==="ALL"));
+ });
+ renderProducts();
+}
+
+function addToCart(id){
+ const product = products.find(p=>p.id===id);
+ const existing = cart.find(p=>p.id===id);
+ if(existing){existing.quantity++;}
+ else{cart.push({...product,quantity:1});}
+ updateCart();
+ document.getElementById("cart-panel").classList.add("open");
+}
+
+function removeFromCart(id){
+ cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function updateCart(){
+ document.getElementById("cart-count").textContent=cart.reduce((sum,p)=>sum+p.quantity,0);
+ const area=document.getElementById("cart-items");
+ if(cart.length===0){
+  area.innerHTML='<div class="empty">Your bag is currently empty.</div>';
+  return;
+ }
+ area.innerHTML=cart.map(p=>`
+  <div class="cart-item">
+   <div><strong>${p.name}</strong><br><span>Quantity: ${p.quantity}</span></div>
+   <button class="remove" onclick="removeFromCart(${p.id})">REMOVE</button>
+  </div>
+ `).join("");
+}
+
+function toggleCart(){
+ document.getElementById("cart-panel").classList.toggle("open");
+}
+
+function checkout(){
+ if(cart.length===0){alert("Your bag is empty!");return;}
+ if(WHATSAPP_NUMBER.includes("X")){
+  alert("Please add your real WhatsApp number in the code before accepting orders.");
+  return;
+ }
+ const message="Hello URJA FIT! I would like to place an order:\n\n"+
+ cart.map(p=>p.name+" - Quantity: "+p.quantity).join("\n")+
+ "\n\nPlease share the prices and ordering details. Thank you!";
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+
+document.getElementById("contact-whatsapp").addEventListener("click",function(e){
+ if(WHATSAPP_NUMBER.includes("X")){
+  e.preventDefault();
+  alert("Please add your WhatsApp number in the website code first.");
+ }else{
+  this.href="https://wa.me/"+WHATSAPP_NUMBER;
+ }
+});
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
